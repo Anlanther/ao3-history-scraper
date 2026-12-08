@@ -1,0 +1,13 @@
+{
+  "extends": "plasmo/templates/tsconfig.base",
+  "exclude": ["node_modules", "build", ".plasmo", "dist", "coverage"],
+  "include": [".plasmo/index.d.ts", "./**/*.ts", "./**/*.tsx"],
+  "compilerOptions": {
+    "strict": true,
+    "types": ["chrome", "node"],
+    "baseUrl": ".",
+    "paths": {
+      "~*": ["./*"]
+    }
+  }
+}

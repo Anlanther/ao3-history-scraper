@@ -1,0 +1,51 @@
+{
+  "name": "ao3-history-scraper",
+  "displayName": "AO3 History Scraper",
+  "version": "0.1.0",
+  "description": "Shows your AO3 history statistics on works you have visited before.",
+  "author": "Anlanther",
+  "license": "MIT",
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "plasmo": "0.90.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/chrome": "0.3.10",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "jsdom": "26.1.0",
+    "prettier": "3.10.2",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "3.2.7"
+  },
+  "manifest": {
+    "name": "AO3 History Scraper",
+    "description": "Shows your AO3 history statistics on works you have visited before.",
+    "permissions": [
+      "storage",
+      "scripting"
+    ],
+    "host_permissions": [
+      "https://archiveofourown.org/*"
+    ],
+    "minimum_chrome_version": "102"
+  }
+}
