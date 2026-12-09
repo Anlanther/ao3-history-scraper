@@ -5,6 +5,16 @@ A Plasmo Chrome extension that syncs your AO3 history and shows your personal vi
 It reads AO3's own history page, stores the data locally, and adds a compact statistics line above works you have visited before.
 The popup can trigger a new history sync, refresh open fic banners, and download the stored records as JSON.
 
+## Preview
+
+The popup shows total works, visits, and archived records, and lets you sync history, refresh fic banners, or export and import your data.
+
+![Popup showing works, visits, and archived counts with sync, refresh, export, and import buttons](./docs/assets/extension-body.png)
+
+Visited works get a compact statistics line above the title on AO3 listing and work pages.
+
+![AO3 work list where each visited work has a statistics line with visit count, last visit, and sync date](./docs/assets/search-list.png)
+
 ## Quick start
 
 ```sh
