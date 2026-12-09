@@ -1,4 +1,5 @@
-import { assertNotCancelled, type SyncSession } from "./session"
+import { assertNotCancelled } from "./session"
+import type { SyncSession } from "../types"
 
 export const MAX_PAGES = 1000
 export const BASE_DELAY_MS = 1300

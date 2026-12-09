@@ -1,10 +1,5 @@
 import { CancelledError } from "./errors"
-
-export type SyncSession = {
-  readonly jobId: string
-  cancelRequested: boolean
-  currentAbortController: AbortController | null
-}
+import type { SyncSession } from "../types"
 
 let activeSession: SyncSession | null = null
 

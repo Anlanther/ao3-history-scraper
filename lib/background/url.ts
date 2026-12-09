@@ -1,4 +1,4 @@
-import { BANNER_MATCHES } from "../banner-matches"
+import { BANNER_MATCHES } from "../banners"
 import { AO3_ORIGIN } from "./constants"
 
 export function readingsPathFor(username: string): string {

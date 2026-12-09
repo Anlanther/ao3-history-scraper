@@ -1,15 +1,7 @@
-import type { ParsedWork } from "../types"
+import type { ParsedHistoryPage, ParsedWork } from "../types"
 import { findNextPageUrl, getPageNumber } from "./pagination"
 import { detectUsernameFromDocument } from "./username"
 import { parseWorkItem } from "./work-item"
-
-export type ParsedHistoryPage = {
-  works: ParsedWork[]
-  nextPageUrl: string | null
-  page: number
-  username: string | null
-  hasHistoryList: boolean
-}
 
 export function parseHistoryPage(
   doc: Document,

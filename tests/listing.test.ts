@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { findListingBlurbs, workIdFromBlurb } from "../lib/listing"
+import { findListingBlurbs, workIdFromBlurb } from "../lib/banners"
 
 function blurb(html: string): HTMLElement {
   const element = document.createElement("li")

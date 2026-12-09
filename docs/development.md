@@ -35,7 +35,7 @@ Content-script entry points stay thin and delegate their logic to `lib/`.
 The `lib/background/`, `lib/sync/`, `lib/parser/`, and `lib/storage/` folders hold one responsibility per module, while `lib/background/register.ts` and the `lib/history-parser.ts` and `lib/storage.ts` barrels keep the entry points and tests stable.
 
 Plasmo reads a content script's `config.matches` statically, so those arrays must stay literal in `contents/`.
-Keep them in sync with `lib/banner-matches.ts`, which the background uses when deciding which tabs to refresh.
+Keep them in sync with `lib/banners.ts`, which the background uses when deciding which tabs to refresh.
 
 ```text
 popup.tsx                         Popup UI
@@ -46,19 +46,23 @@ contents/ao3-history-sync.ts      Thin entry for the history sync content script
 lib/sync/                         Sync loop, session and cancellation, page fetching, finalization
 lib/parser/                       AO3 history HTML parsing
 lib/history-parser.ts             Barrel re-exporting lib/parser
-contents/ao3-work.tsx             Work page banner mount
 contents/ao3-listings.tsx         Listing page banner mounts
 components/HistoryBanner.tsx      Banner component and scoped styles
+components/Popup*.tsx             Popup header, stats, actions, and status components
+components/Stat.tsx               Popup statistic cell
+components/ErrorCard.tsx          Popup sync error card
+components/Notice.tsx             Popup status notice
+components/popup-types.ts         Shared popup UI types
+hooks/                            Popup data loading, notice, and action hooks
 lib/storage/                      Storage schema, account namespacing, metadata, and work records
 lib/storage.ts                    Barrel re-exporting lib/storage
-lib/date-parser.ts                Relative and absolute AO3 date parsing
-lib/banner-matches.ts             URL match patterns shared by banners and background
-lib/listing.ts                    Listing blurb work-ID resolution
-lib/theme.ts                      AO3 page theme detection
+lib/time.ts                       Shared timestamp helper and AO3 date parsing
+lib/banners.ts                    URL match patterns, listing work-ID resolution, and page theme detection
+lib/format.ts                     Popup number and date formatting
+lib/chrome.ts                     Popup Chrome tab and message helpers
 lib/export.ts                     JSON export builder
 lib/import.ts                     Import validation
-lib/time.ts                       Shared timestamp helper
-lib/types.ts                      Shared types
+lib/types/                        Types, one per file (grouped when tightly related)
 tests/                            Unit tests and history fixture
 docs/                             Project documentation
 ```
@@ -93,10 +97,10 @@ Verify it manually after loading the unpacked extension:
 2. Run a full sync from the popup.
 3. Confirm the progress indicator advances and the sync tab closes.
 4. Check the popup counts and last sync time.
-5. Open a work from history and confirm the banner.
-6. Open a work not in history and confirm there is no banner.
-7. Open a chapter URL and confirm there is still only one banner.
-8. Open several AO3 fic tabs and run **Refresh fic banners**.
+5. Open a search or listing page containing works from history and confirm the banners.
+6. Confirm a work not in history has no banner in the listing.
+7. Confirm archived works have no banner in the listing.
+8. Open several AO3 listing tabs and run **Refresh listing banners**.
 9. Download the JSON and inspect the schema.
 10. Test the not-logged-in and history-disabled states.
 11. Test AO3's default skin and a dark skin.

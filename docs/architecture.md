@@ -4,10 +4,9 @@
 
 The extension has four runtime parts:
 
-- `popup.tsx` provides the user actions and status UI.
+- `popup.tsx` provides the user actions and status UI, composed from the presentational components in `components/` and the state and action hooks in `hooks/`.
 - `background.ts` is a thin entry that registers the handlers in `lib/background/`.
 - `contents/ao3-history-sync.ts` is a thin entry that delegates the readings page sync to `lib/sync/`.
-- `contents/ao3-work.tsx` runs on AO3 work pages and mounts the statistics banner.
 - `contents/ao3-listings.tsx` runs on AO3 search, tag, and listing pages and mounts a compact banner inside each matching result.
 
 Shared logic lives in `lib/`:
@@ -16,14 +15,13 @@ Shared logic lives in `lib/`:
 - `lib/sync/` owns the content-script sync loop, cancellation, page fetching, and final state transitions.
 - `lib/parser/` parses history HTML into work records, exposed through the `lib/history-parser.ts` barrel.
 - `lib/storage/` owns the storage schema, account namespacing, metadata, and work records, exposed through the `lib/storage.ts` barrel.
-- `lib/date-parser.ts` converts AO3 last-visited labels.
-- `lib/banner-matches.ts` lists the URL match patterns shared by the banner content scripts and the background refresh logic.
-- `lib/listing.ts` resolves work IDs from listing blurbs.
+- `lib/time.ts` provides the shared ISO timestamp helper and converts AO3 last-visited labels.
+- `lib/banners.ts` lists the URL match patterns shared by the listing banner content script and the background refresh logic, resolves work IDs from listing blurbs, and detects the AO3 page theme for banners.
+- `lib/format.ts` formats numbers and dates for the popup.
+- `lib/chrome.ts` wraps the Chrome tab and message helpers used by the popup.
 - `lib/export.ts` builds the JSON export.
 - `lib/import.ts` validates and normalizes uploaded export files.
-- `lib/theme.ts` detects the AO3 page theme for banners.
-- `lib/time.ts` provides the shared ISO timestamp helper.
-- `lib/types.ts` defines shared types.
+- `lib/types/` defines shared types, one per file, with closely related types grouped together (for example the message union and its members).
 
 The extension is built with Plasmo 0.90.5, React 19, and strict TypeScript.
 Styling uses plain CSS and Shadow DOM rather than a utility framework.
@@ -124,11 +122,8 @@ Archiving preserves visit counts and dates that AO3 drops when entries roll off 
 
 ## Banner behavior
 
-The work content script matches standard work and chapter URLs.
-It resolves the work ID from the pathname and reads the record for the active account.
-
-The banner is inserted before `div.work` inside `#main`.
-It only appears when:
+Banners are shown only in AO3 search and listing results, not on individual work pages.
+A banner only appears when:
 
 - A record exists for the active account.
 - `visitCount` is at least 1.
@@ -144,14 +139,14 @@ It also responds to the popup refresh message.
 
 The listing content script matches search and listing pages: `/works`, tag lists, user works and bookmarks, collections, and series.
 It scans `li.blurb` elements and resolves each work ID from the blurb id or the work link.
-For every result with a qualifying record it inserts a compact banner above the result header, inside the same Shadow DOM setup used on work pages.
+For every result with a qualifying record it inserts a compact banner above the result header.
 
 Records that are missing, have no visits, or are archived are skipped.
 This script also reacts to storage changes and the popup refresh message, so a sync or import updates open listing tabs without a reload.
 
 ## Refresh and re-injection
 
-The popup refresh button asks the background to update every open AO3 work and listing tab.
+The popup refresh button asks the background to update every open AO3 listing tab.
 
 For each tab, the background first sends `REFRESH_BANNERS`.
 If the content script is missing, the background matches the tab URL against the extension manifest and injects every content script whose match pattern applies with `chrome.scripting.executeScript`.

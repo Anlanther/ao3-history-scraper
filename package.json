@@ -2,7 +2,7 @@
   "name": "ao3-history-scraper",
   "displayName": "AO3 History Scraper",
   "version": "0.1.0",
-  "description": "Shows your AO3 history statistics on works you have visited before.",
+  "description": "Shows your AO3 history statistics in search and listing results.",
   "author": "Anlanther",
   "license": "MIT",
   "scripts": {
@@ -14,7 +14,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "prettier --check components lib popup.tsx popup.css background.ts contents tests README.md docs package.json tsconfig.json vitest.config.ts eslint.config.mjs .prettierrc && npm run typecheck && npm run lint && npm run test"
+    "check": "prettier --check components hooks lib popup.tsx popup.css background.ts contents tests README.md docs package.json tsconfig.json vitest.config.ts eslint.config.mjs .prettierrc && npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
     "plasmo": "0.90.5",
@@ -39,7 +39,7 @@
   },
   "manifest": {
     "name": "AO3 History Scraper",
-    "description": "Shows your AO3 history statistics on works you have visited before.",
+    "description": "Shows your AO3 history statistics in search and listing results.",
     "permissions": [
       "storage",
       "scripting"

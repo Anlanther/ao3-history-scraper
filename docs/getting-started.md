@@ -1,6 +1,6 @@
 # Getting Started
 
-AO3 History Scraper is a Plasmo Chrome extension that syncs your AO3 account history and shows your visit statistics on works you open.
+AO3 History Scraper is a Plasmo Chrome extension that syncs your AO3 account history and shows your visit statistics on AO3 listings you browse.
 
 All data stays in the browser.
 Nothing is sent to a third-party service.
@@ -50,20 +50,18 @@ The extension opens a temporary inactive AO3 tab, detects the logged-in account,
 The tab closes automatically after a successful sync.
 Use **Cancel sync** in the popup if the sync needs to stop.
 
-## Use the fic banner
+## Use listing banners
 
-Open any AO3 work that appears in your current history.
-The extension adds a compact line above the work:
+Open an AO3 search, tag, user works, bookmark, collection, or series listing that includes works from your current history.
+The extension adds a compact line above each matching result:
 
 `AO3 History - Visited 7 times - Last visited 2 days - Synced 8 Dec 2026`
 
 The banner does not repeat the work title or author.
 Works not in your current history do not get a banner.
-Chapter pages and full-work pages use the same work ID, so they show the same banner.
-
-Banners also appear inline on AO3 search, tag, and listing result pages such as `/works`, tag works lists, user works, bookmarks, collections, and series.
-Each matching result shows the same statistics line directly inside its entry.
-Tabs that were open before the extension was installed may need **Refresh fic banners** or a reload.
+Archived works do not get a banner.
+Each matching result shows the statistics line directly inside its entry.
+Tabs that were open before the extension was installed may need **Refresh listing banners** or a reload.
 
 ## Archived works
 
@@ -75,11 +73,11 @@ They still count in exports and keep their visit counts and dates, but they are 
 Archiving exists so you do not lose the visit history AO3 itself drops.
 If you only care about works currently listed on AO3, you can ignore the `Archived` count.
 
-## Refresh open fic tabs
+## Refresh open listing tabs
 
-Click **Refresh fic banners** in the popup after a sync.
-This re-applies stored statistics to all open AO3 fic tabs.
-It also re-injects the content script into tabs that were open before the extension was installed.
+Click **Refresh listing banners** in the popup after a sync.
+This re-applies stored statistics to all open AO3 listing tabs.
+It also re-injects the listing content script into tabs that were open before the extension was installed.
 
 The refresh action does not contact AO3.
 
