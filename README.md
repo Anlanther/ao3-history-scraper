@@ -1,17 +1,17 @@
 # AO3 History Scraper
 
-A Plasmo Chrome extension that syncs your AO3 history and shows your personal visit statistics on works you open.
+A Plasmo Chrome extension that syncs your AO3 history and shows your personal visit statistics on AO3 listings you browse.
 
-It reads AO3's own history page, stores the data locally, and adds a compact statistics line above works you have visited before.
-The popup can trigger a new history sync, refresh open fic banners, and download the stored records as JSON.
+It reads AO3's own history page, stores the data locally, and adds a compact statistics line above works you have visited before in search and listing results.
+The popup can trigger a new history sync, refresh listing banners, and download the stored records as JSON.
 
 ## Preview
 
-The popup shows total works, visits, and archived records, and lets you sync history, refresh fic banners, or export and import your data.
+The popup shows total works, visits, and archived records, and lets you sync history, refresh listing banners, or export and import your data.
 
 ![Popup showing works, visits, and archived counts with sync, refresh, export, and import buttons](./docs/assets/extension-body.png)
 
-Visited works get a compact statistics line above the title on AO3 listing and work pages.
+Visited works get a compact statistics line above the title in AO3 search and listing results.
 
 ![AO3 work list where each visited work has a statistics line with visit count, last visit, and sync date](./docs/assets/search-list.png)
 
@@ -54,7 +54,7 @@ The extension does not use analytics, remote servers, or the Chrome browsing-his
 It requests:
 
 - `storage` to save history records.
-- `scripting` to re-inject banners into already-open AO3 tabs.
+- `scripting` to re-inject listing banners into already-open AO3 tabs.
 - Host permission for `https://archiveofourown.org/*`.
 
 ## License

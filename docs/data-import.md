@@ -10,7 +10,7 @@ Use it to restore your statistics on a new machine, after clearing extension dat
 3. Select a file produced by **Download JSON**, or any file that follows the export schema in [data-export.md](./data-export.md).
 
 The popup reports how many works were imported.
-Stored data refreshes immediately, and open fic tabs pick up the new records through storage changes.
+Stored data refreshes immediately, and open listing tabs pick up the new records through storage changes.
 
 ## What the importer accepts
 

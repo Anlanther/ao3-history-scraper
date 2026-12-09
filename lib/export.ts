@@ -1,12 +1,4 @@
-import type { ExportFile, ExportWork, StoredWork } from "./types"
-
-export type ExportInput = {
-  username: string | null
-  works: StoredWork[]
-  lastSyncedAt: string | null
-  extensionVersion: string
-  exportedAt?: Date
-}
+import type { ExportFile, ExportInput, ExportWork } from "./types"
 
 export function buildExportFile(input: ExportInput): ExportFile {
   const exportedAt = input.exportedAt ?? new Date()

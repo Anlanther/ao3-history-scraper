@@ -1,14 +1,19 @@
 import type { PlasmoCSConfig } from "plasmo"
 import { createRoot, type Root } from "react-dom/client"
 
-import { HistoryBanner, BANNER_STYLES } from "../components/HistoryBanner"
-import { findListingBlurbs, workIdFromBlurb } from "../lib/listing"
+import bannerStyles from "data-text:~/components/HistoryBanner.css"
+
+import { HistoryBanner } from "../components/HistoryBanner"
+import {
+  applyBannerTheme,
+  findListingBlurbs,
+  workIdFromBlurb
+} from "../lib/banners"
 import { getAllWorks, getMeta, META_KEY, WORK_KEY_PREFIX } from "../lib/storage"
-import { applyBannerTheme } from "../lib/theme"
 import type { StoredWork } from "../lib/types"
 
 // Plasmo reads `config.matches` statically, so the literals must stay here.
-// Keep in sync with LISTING_BANNER_MATCHES in lib/banner-matches.ts.
+// Keep in sync with LISTING_BANNER_MATCHES in lib/banners.ts.
 export const config: PlasmoCSConfig = {
   matches: [
     "https://archiveofourown.org/works",
@@ -51,7 +56,7 @@ function insertHost(blurb: HTMLElement): Mount {
   const style = document.createElement("style")
   const inner = document.createElement("div")
 
-  style.textContent = BANNER_STYLES
+  style.textContent = bannerStyles
   shadow.append(style, inner)
 
   const header = blurb.querySelector<HTMLElement>(":scope > .header")

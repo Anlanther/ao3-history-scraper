@@ -9,9 +9,9 @@ import {
   assertNotCancelled,
   createSyncSession,
   getActiveSession,
-  setActiveSession,
-  type SyncSession
+  setActiveSession
 } from "./session"
+import type { SyncSession } from "../types"
 import { MAX_PAGES, randomDelay, sleepWithCancel } from "./timing"
 
 export function startActiveHistorySync(jobId: string): void {

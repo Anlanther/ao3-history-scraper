@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { parseLastVisited } from "../lib/date-parser"
+import { parseLastVisited } from "../lib/time"
 
 const now = new Date("2026-12-08T12:00:00.000Z")
 

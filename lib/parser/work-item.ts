@@ -1,4 +1,4 @@
-import { parseLastVisited } from "../date-parser"
+import { parseLastVisited } from "../time"
 import type { Author, ParsedWork } from "../types"
 import {
   extractLastVisitedRaw,

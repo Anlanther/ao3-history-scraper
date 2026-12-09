@@ -1,8 +1,4 @@
-export type DetectedAccount = {
-  username: string | null
-  challenge: boolean
-  loginForm: boolean
-}
+import type { DetectedAccount } from "../types"
 
 export async function detectAccount(tabId: number): Promise<DetectedAccount> {
   const results = await chrome.scripting.executeScript({

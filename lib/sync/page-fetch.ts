@@ -3,12 +3,9 @@ import {
   assertReadingsRedirect,
   isCloudflareChallenge
 } from "./page-validation"
-import { assertNotCancelled, type SyncSession } from "./session"
+import { assertNotCancelled } from "./session"
+import type { FetchPageDeps, SyncSession } from "../types"
 import { MAX_FETCH_ATTEMPTS, retryAfterMs, sleepWithCancel } from "./timing"
-
-export type FetchPageDeps = {
-  fetchImpl?: typeof fetch
-}
 
 export async function fetchPage(
   session: SyncSession,

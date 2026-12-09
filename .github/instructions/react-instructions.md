@@ -17,6 +17,8 @@ You write simple, idiomatic, type-safe, performant, and accessible code that fol
 - Do not define components inside other components; that remounts state on every render.
 - Keep JSX declarative and avoid side effects during render.
 - Split large components into smaller ones and extract reusable logic into custom hooks.
+- Treat components as thin views of their props: move data loading, subscriptions, timers, async command handlers, and pending/status tracking into custom hooks, even when only one component uses them.
+- Judge size by responsibilities, not line count: a long file dominated by effects and async handlers signals logic that belongs in a hook, not more JSX splitting.
 
 ## Hooks and State
 
@@ -30,6 +32,7 @@ You write simple, idiomatic, type-safe, performant, and accessible code that fol
 - Use `useEffect` only for synchronization with external systems, and always clean up subscriptions and timers.
 - Use `useRef` for values that persist across renders without triggering re-renders.
 - Extract shared logic into custom hooks named `use*`.
+- Custom hooks are for isolating stateful orchestration and side effects, not only for sharing logic; a single component's effects and async handlers can live in their own hook.
 - Prefer state that is minimal and normalized; do not duplicate derived data.
 
 ## Performance
