@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify tag matches package.json version
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          package_version="$(node -p "require('./package.json').version")"
+          if [ "$tag_version" != "$package_version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${package_version}."
+            exit 1
+          fi
+
+      - name: Run formatting, type, lint, and unit checks
+        run: npm run check
+
+      - name: Package extension
+        run: npm run package
+
+      - name: Prepare release assets
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          asset="ao3-history-scraper-v${version}-chrome.zip"
+          cp build/chrome-mv3-prod.zip "$asset"
+          sha256sum "$asset" > "$asset.sha256"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          asset="ao3-history-scraper-v${version}-chrome.zip"
+          if gh release view "v${version}" > /dev/null 2>&1; then
+            gh release upload "v${version}" "$asset" "$asset.sha256" --clobber
+          else
+            prerelease_flag=""
+            case "$version" in
+              *-*) prerelease_flag="--prerelease" ;;
+            esac
+            gh release create "v${version}" \
+              "$asset" \
+              "$asset.sha256" \
+              --title "v${version}" \
+              --generate-notes \
+              $prerelease_flag
+          fi

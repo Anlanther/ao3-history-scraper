@@ -20,6 +20,7 @@ npm run typecheck  # TypeScript
 npm run lint       # ESLint
 npm run test       # Vitest
 npm run test:watch # Vitest watch mode
+npm run check      # Prettier check, typecheck, lint, and tests
 npm run format     # Prettier
 ```
 
@@ -74,13 +75,14 @@ The unit tests cover:
 Run the full check suite before shipping:
 
 ```sh
-npx prettier --check components lib popup.tsx popup.css background.ts contents tests README.md docs package.json tsconfig.json vitest.config.ts eslint.config.mjs .prettierrc
-npx tsc --noEmit
-npm run lint
-npm run test
+npm run check
 npm run build
 npm run package
 ```
+
+`npm run check` runs the Prettier check, `tsc --noEmit`, ESLint, and Vitest.
+The same command runs in CI and in the release workflow.
+See [releasing.md](./releasing.md) for how tagged releases are built and published.
 
 ## Manual end-to-end checklist
 

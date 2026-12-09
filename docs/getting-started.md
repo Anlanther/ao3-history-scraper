@@ -10,9 +10,15 @@ Nothing is sent to a third-party service.
 - Google Chrome 102 or newer.
 - An AO3 account that is logged in to the same Chrome profile.
 - History enabled in your AO3 preferences.
-- Node.js 20 or newer for building the extension from source.
+- Node.js 24 or newer for building the extension from source.
 
 ## Build the extension
+
+If you use nvm, select the Node version pinned in [`.nvmrc`](../.nvmrc):
+
+```sh
+nvm use
+```
 
 Install dependencies and create a production build:
 

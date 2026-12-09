@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check": "prettier --check components lib popup.tsx popup.css background.ts contents tests README.md docs package.json tsconfig.json vitest.config.ts eslint.config.mjs .prettierrc && npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
     "plasmo": "0.90.5",
