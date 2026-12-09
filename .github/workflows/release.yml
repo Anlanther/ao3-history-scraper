@@ -36,6 +36,9 @@ jobs:
       - name: Run formatting, type, lint, and unit checks
         run: npm run check
 
+      - name: Build production extension
+        run: npm run build
+
       - name: Package extension
         run: npm run package
 
