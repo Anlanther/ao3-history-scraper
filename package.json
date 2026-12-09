@@ -1,7 +1,7 @@
 {
   "name": "ao3-history-scraper",
   "displayName": "AO3 History Scraper",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shows your AO3 history statistics in search and listing results.",
   "author": "Anlanther",
   "license": "MIT",
